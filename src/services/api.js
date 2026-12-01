@@ -196,7 +196,7 @@ async function getMaps(props) {
 
 async function getMapNode(props, mapId, nodeId, dynamicObjects) {
   let token = props.authActions.getToken();
-  let url = `${config.API_URL}/maps/${mapId}/node/${nodeId}`;
+  let url = `${config.API_URL}/maps/${mapId}/nodes/${nodeId}`;
   let contextId = playerState.GetContextId();
 
   const data = await internetJsonFetch("POST", url, dynamicObjects, {
@@ -211,9 +211,9 @@ async function getMapNode(props, mapId, nodeId, dynamicObjects) {
   return data;
 }
 
-async function getNodeScopedObjects(props, nodeId) {
+async function getNodeScopedObjects(props, mapId, nodeId) {
   let token = props.authActions.getToken();
-  let url = `${config.API_URL}/nodes/${nodeId}/scopedobjects`;
+  let url = `${config.API_URL}/maps/${mapId}/nodes/${nodeId}/scopedobjects`;
   let contextId = playerState.GetContextId();
 
   const data = await internetJsonFetch("GET", url, null, {

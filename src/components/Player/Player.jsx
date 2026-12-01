@@ -110,7 +110,7 @@ class Player extends PureComponent {
         originalDynamicObjects = node.dynamicObjects;
       }
 
-      originalDynamicObjects.counters = serverScopedObjects.counters;
+      originalDynamicObjects.counters.push(...serverScopedObjects.counters);
 
       let dynamicObject = new DynamicObject(originalDynamicObjects);
       let scopedObject = new ScopedObject({
@@ -288,7 +288,11 @@ class Player extends PureComponent {
       let nodeScopedObjects = {};
 
       log.debug("loading node scoped objects");
-      const { data: objData } = await getNodeScopedObjects(props, nodeId);
+      const { data: objData } = await getNodeScopedObjects(
+        props,
+        mapId,
+        nodeId,
+      );
       nodeScopedObjects = objData;
       scopedObject.setNodeObjects(nodeScopedObjects);
       this.setState({ loadProgress: `node '${node.title}' objects` });
