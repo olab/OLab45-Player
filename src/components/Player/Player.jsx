@@ -105,14 +105,12 @@ class Player extends PureComponent {
       const { map, mapScopedObjects } = await this.getMap(this.props);
       const { node, nodeScopedObjects } = await this.getNode(this.props);
 
-      var originalDynamicObjects = playerState.GetDynamicObjects();
-      if (originalDynamicObjects == null) {
-        originalDynamicObjects = node.dynamicObjects;
-      }
+      const counters = [
+        ...mapScopedObjects.counters,
+        ...serverScopedObjects.counters,
+      ];
 
-      originalDynamicObjects.counters.push(...serverScopedObjects.counters);
-
-      let dynamicObject = new DynamicObject(originalDynamicObjects);
+      let dynamicObject = new DynamicObject(node.dynamicObjects);
       let scopedObject = new ScopedObject({
         map: mapScopedObjects,
         node: nodeScopedObjects,

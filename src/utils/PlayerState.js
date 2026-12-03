@@ -274,11 +274,17 @@ class PlayerState {
   }
 
   static GetDynamicObjects(defaultValue = null) {
-    return persistantStorage.get(
+    const node = persistantStorage.get(
       this.storageKey,
-      KeyConstants.DYNAMIC_OBJECTS,
+      KeyConstants.NODE,
       defaultValue,
     );
+
+    if (node && node.dynamicObjects) {
+      return node.dynamicObjects;
+    }
+
+    return defaultValue;
   }
 
   static SetNodesVisited(obj) {
