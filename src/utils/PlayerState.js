@@ -224,6 +224,11 @@ class PlayerState {
 
   static SetNode(obj) {
     persistantStorage.save(this.storageKey, KeyConstants.NODE, obj);
+    persistantStorage.save(
+      this.storageKey,
+      KeyConstants.VISIT_ONCE_NODE_LIST,
+      obj?.dynamicObjects?.nodesVisitedList ?? [],
+    );
   }
 
   static GetNode(defaultValue = null) {

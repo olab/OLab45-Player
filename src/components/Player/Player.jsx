@@ -73,7 +73,7 @@ class Player extends PureComponent {
     this.state = {
       ...this.state,
       ...persistedState,
-      dynamicObject: new DynamicObject(),
+      dynamicObject: null,
       scopedObject: new ScopedObject(),
       errorFound: false,
       errorMessage: null,
@@ -249,14 +249,23 @@ class Player extends PureComponent {
     try {
       const mapId = props.params.mapId;
       let nodeId = props.params.nodeId;
+      const newPlay = nodeId == 0;
 
       // test if already have node scoped objects loaded
-      var { node, scopedObject, disableCache, dynamicObject } = this.state;
+      var { node, scopedObject, disableCache } = this.state;
+
+      let dynamicObject = null;
+      if (newPlay) {
+        dynamicObject = new DynamicObject();
+      } else {
+        dynamicObject = new DynamicObject(
+          playerState.GetNode()?.dynamicObjects,
+        );
+      }
 
       // do a check if the first node played, based
       // on if there was a previous node in local storage
-      const newPlay = nodeId == 0;
-      dynamicObject.newPlay = newPlay;
+      dynamicObject.data.newPlay = newPlay;
 
       if (!node || disableCache || node.id != nodeId) {
         log.debug("loading node");
@@ -264,7 +273,7 @@ class Player extends PureComponent {
           props,
           mapId,
           nodeId,
-          dynamicObject,
+          dynamicObject.data,
         );
         node = objData;
         playerState.SetNode(node);
