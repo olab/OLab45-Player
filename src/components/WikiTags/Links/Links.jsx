@@ -48,20 +48,20 @@ class OlabLinksTag extends OlabTag {
     }
 
     // remove link based on visit-once nodes
-    for (let index = links.length - 1; index >= 0; index--) {
-      const link = links[index];
-      if (nodesVisited.includes(link.destinationId)) {
-        links.splice(index, 1);
-      }
-    }
+    // for (let index = links.length - 1; index >= 0; index--) {
+    //   const link = links[index];
+    //   if (nodesVisited.includes(link.destinationId)) {
+    //     links.splice(index, 1);
+    //   }
+    // }
 
-    // remove link based on click-once links
-    for (let index = links.length - 1; index >= 0; index--) {
-      const link = links[index];
-      if (linksClicked.includes(link.id)) {
-        links.splice(index, 1);
-      }
-    }
+    // // remove link based on click-once links
+    // for (let index = links.length - 1; index >= 0; index--) {
+    //   const link = links[index];
+    //   if (linksClicked.includes(link.id)) {
+    //     links.splice(index, 1);
+    //   }
+    // }
 
     if (debug.disableWikiRendering) {
       return (
