@@ -40,11 +40,21 @@ class OlabLinksTag extends OlabTag {
       },
     } = this.props;
 
+    let filteredLinks = [];
+
     // decorate link with name based on link text
     for (let index = links.length - 1; index >= 0; index--) {
       let link = links[index];
       link.htmlIdBase =
         "LINK:" + link.linkText.toLowerCase().replace(/[\W_]/g, "");
+    }
+
+    // add non-hidden links
+    for (let index = links.length - 1; index >= 0; index--) {
+      const link = links[index];
+      if (!link.isHidden) {
+        filteredLinks.push(link);
+      }
     }
 
     // remove link based on visit-once nodes
@@ -86,7 +96,7 @@ class OlabLinksTag extends OlabTag {
                 }}
               >
                 {link.destinationTitle} (id: {link.id} -&gt;{" "}
-                {link.destinationId})
+                {link.destinationId} hidden: {link.isHidden.toString()} )
               </Button>
             ))}
           </ButtonGroup>
@@ -101,7 +111,7 @@ class OlabLinksTag extends OlabTag {
             aria-label="vertical contained primary button group"
             variant="contained"
           >
-            {links.map((link) => (
+            {filteredLinks.map((link) => (
               <Button
                 id={link.htmlIdBase}
                 key={link.id}
