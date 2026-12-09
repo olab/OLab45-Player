@@ -1,6 +1,32 @@
 {
+  "routes": [
+    {
+      "route": "/index.html",
+      "redirect": "/player"
+    },
+    {
+      "route": "/",
+      "redirect": "/player"
+    }
+  ],
+
   "navigationFallback": {
-    "rewrite": "index.html",
-    "exclude": ["*.{svg,png,jpg,gif}", "*.{css,scss}", "*.js"]
+    "rewrite": "/player/index.html"
+  },
+
+  "globalHeaders": {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+
+    "Content-Security-Policy": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; frame-src 'none'"
   }
 }
