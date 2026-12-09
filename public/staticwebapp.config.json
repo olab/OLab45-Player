@@ -1,17 +1,7 @@
 {
-  "routes": [
-    {
-      "route": "/index.html",
-      "redirect": "/player"
-    },
-    {
-      "route": "/",
-      "redirect": "/player"
-    }
-  ],
-
   "navigationFallback": {
-    "rewrite": "/player/index.html"
+    "rewrite": "index.html",
+    "exclude": ["*.{svg,png,jpg,gif}", "*.{css,scss}", "*.js"]
   },
 
   "globalHeaders": {
