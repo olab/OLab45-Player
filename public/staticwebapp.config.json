@@ -4,6 +4,12 @@
     "exclude": ["*.{svg,png,jpg,gif}", "*.{css,scss}", "*.js"]
   },
 
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html"
+    }
+  },
+
   "globalHeaders": {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
