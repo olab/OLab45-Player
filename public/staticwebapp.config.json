@@ -11,6 +11,9 @@
   },
 
   "globalHeaders": {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+
     "X-Frame-Options": "DENY",
     "X-Content-Type-Options": "nosniff",
 
